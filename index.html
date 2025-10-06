@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Thank You</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font and soft pink theme */
+        .font-love {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Very light, almost white pink background for the page */
+        body {
+            background-color: #fff0f7; 
+            overflow: hidden; /* Prevent body scroll due to heart positioning */
+        }
+        /* Card background gradient is white to extremely pale pink */
+        .card-gradient {
+            background: linear-gradient(145deg, #ffffff, #fff7f9); 
+        }
+
+        /* --- HEART STYLING AND ANIMATION --- */
+        .heart {
+            position: fixed; /* Fixed to viewport for background effect */
+            width: 12px; /* Base size */
+            height: 12px;
+            background-color: #ffc0cb; /* Pale heart color */
+            transform: rotate(-45deg);
+            opacity: 0.8;
+            cursor: default;
+            pointer-events: none; /* Allows clicks to go through to the main card */
+            z-index: 0; /* Ensures hearts stay behind the main content */
+            animation: float linear infinite, sparkle 2s infinite alternate;
+        }
+
+        /* Heart shape using pseudo-elements */
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ffc0cb;
+        }
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+        .heart::after {
+            left: 50%;
+            top: 0;
+        }
+
+        /* Animation for floating up the screen */
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(-45deg); opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { transform: translate(0, -100vh) rotate(-45deg); opacity: 0; }
+        }
+
+        /* Animation for sparkling/pulsing effect */
+        @keyframes sparkle {
+            0% { filter: brightness(100%); transform: scale(1) rotate(-45deg); }
+            50% { filter: brightness(180%); transform: scale(1.1) rotate(-45deg); }
+            100% { filter: brightness(100%); transform: scale(1) rotate(-45deg); }
+        }
+
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 font-love">
+
+    <!-- Main Thank You Card Container (z-10 ensures it sits above the hearts) -->
+    <div class="card-gradient w-full max-w-md p-6 sm:p-8 rounded-3xl shadow-xl border-4 border-pink-200 text-center transform transition-transform duration-500 ease-in-out z-10 relative">
+        
+        <!-- Icon -->
+        <div class="mb-4">
+            <svg class="w-16 h-16 mx-auto text-pink-400 animate-pulse" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+            </svg>
+        </div>
+
+        <!-- Main Title (UPDATED to focus on Aunty) -->
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-pink-500 mb-6">
+            A Special Thank You, Aunty!
+        </h1>
+        
+        <!-- The Exact Caption Content -->
+        <div class="space-y-4">
+            <p class="text-xl sm:text-2xl font-bold text-rose-600 bg-pink-50 p-4 rounded-xl border-2 border-pink-300 shadow-inner">
+                also thanku (unhide krne k liye) auntyy 🎀✨
+            </p>
+            
+            <!-- Emojis as requested -->
+            <p class="text-4xl sm:text-5xl pt-2">
+                🙂‍↕️🙏🏻🫠 
+            </p>
+        </div>
+
+        <!-- Footer Note -->
+        <p class="mt-8 text-sm text-pink-400">
+            A small token of appreciation.
+        </p>
+    </div>
+    <!-- End Main Card Container -->
+
+    <script>
+        window.onload = function() {
+            const numHearts = 30;
+            const body = document.body;
+
+            /**
+             * Creates and positions a single heart element with random properties.
+             */
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Random size/scale for variation (1.0 to 3.0)
+                const scale = Math.random() * 2.0 + 1.0; 
+                heart.style.transform = `scale(${scale}) rotate(-45deg)`;
+                
+                // Random horizontal position (0% to 100% of viewport width)
+                heart.style.left = `${Math.random() * 100}vw`; 
+                
+                // Start position below the screen
+                heart.style.top = `${100 + Math.random() * 20}vh`; 
+
+                // Random duration for floating (5s to 15s)
+                const duration = Math.random() * 10 + 5;
+                // Negative delay starts the animation mid-way for a continuous loop from the start
+                const delay = Math.random() * -15; 
+                
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `${delay}s`;
+
+                body.appendChild(heart);
+            }
+
+            // Generate the specified number of hearts
+            for (let i = 0; i < numHearts; i++) {
+                createHeart();
+            }
+        };
+    </script>
+
+</body>
+</html>
+
